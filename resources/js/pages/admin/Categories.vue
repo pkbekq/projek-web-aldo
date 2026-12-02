@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { Head, router, useForm } from '@inertiajs/vue3';
-import {
-    FolderOpen,
-    Loader2,
-    Pencil,
-    Plus,
-    Trash2,
-    X,
-} from '@lucide/vue';
+import { FolderOpen, Loader2, Pencil, Plus, Trash2, X } from '@lucide/vue';
 import { ref } from 'vue';
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
@@ -83,12 +76,10 @@ function deleteCategory(category: GalleryCategory): void {
 
     <div class="flex flex-1 flex-col gap-6 p-4 sm:p-6">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight">
-                Kategori / Album
-            </h1>
+            <h1 class="text-2xl font-bold tracking-tight">Kategori / Album</h1>
             <p class="text-sm text-muted-foreground">
-                Kelompokkan foto berdasarkan kegiatan seperti Upacara,
-                Olahraga, Wisuda, Study Tour, atau Ekstrakurikuler.
+                Kelompokkan foto berdasarkan kegiatan seperti Upacara, Olahraga,
+                Wisuda, Study Tour, atau Ekstrakurikuler.
             </p>
         </div>
 
@@ -144,9 +135,7 @@ function deleteCategory(category: GalleryCategory): void {
                     v-if="categories.length === 0"
                     class="mt-6 rounded-xl border border-dashed p-8 text-center"
                 >
-                    <FolderOpen
-                        class="mx-auto size-8 text-muted-foreground"
-                    />
+                    <FolderOpen class="mx-auto size-8 text-muted-foreground" />
                     <p class="mt-2 text-sm text-muted-foreground">
                         Belum ada kategori. Tambahkan kategori pertama.
                     </p>

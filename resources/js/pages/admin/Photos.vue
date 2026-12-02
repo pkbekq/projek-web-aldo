@@ -163,9 +163,7 @@ function submitUpload(): void {
     }
 
     uploadForm.photos = selectedFiles.value.map((item) => item.file);
-    uploadForm.titles = selectedFiles.value.map((item) =>
-        item.title.trim(),
-    );
+    uploadForm.titles = selectedFiles.value.map((item) => item.title.trim());
     uploadForm.descriptions = selectedFiles.value.map(() =>
         sharedDescription.value.trim(),
     );
@@ -325,9 +323,7 @@ onBeforeUnmount(() => {
                 @drop.prevent="onDrop"
                 @click="fileInput?.click()"
             >
-                <UploadCloud
-                    class="mx-auto size-9 text-muted-foreground"
-                />
+                <UploadCloud class="mx-auto size-9 text-muted-foreground" />
                 <p class="mt-3 text-sm font-semibold">
                     Tarik &amp; lepas foto di sini, atau klik untuk memilih
                 </p>
@@ -376,7 +372,9 @@ onBeforeUnmount(() => {
                             placeholder="Judul foto"
                         />
                         <InputError class="mt-1" :message="titleError(index)" />
-                        <p class="mt-1 truncate text-[10px] text-muted-foreground">
+                        <p
+                            class="mt-1 truncate text-[10px] text-muted-foreground"
+                        >
                             {{ (item.file.size / 1024 / 1024).toFixed(1) }} MB
                         </p>
                     </div>
@@ -646,11 +644,7 @@ onBeforeUnmount(() => {
                 </div>
 
                 <DialogFooter>
-                    <Button
-                        type="button"
-                        variant="outline"
-                        @click="closeEdit"
-                    >
+                    <Button type="button" variant="outline" @click="closeEdit">
                         Batal
                     </Button>
                     <Button

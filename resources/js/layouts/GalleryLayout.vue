@@ -100,7 +100,9 @@ function toggleTheme(): void {
                         type="button"
                         class="inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-muted-foreground transition hover:bg-muted hover:text-foreground"
                         :aria-label="
-                            isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
+                            isDark
+                                ? 'Aktifkan mode terang'
+                                : 'Aktifkan mode gelap'
                         "
                         @click="toggleTheme"
                     >
@@ -202,7 +204,9 @@ function toggleTheme(): void {
                             </p>
                         </div>
                     </div>
-                    <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+                    <p
+                        class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400"
+                    >
                         Dokumentasi kegiatan, prestasi, dan kebersamaan warga
                         sekolah. Terbuka untuk dilihat siapa saja — beri like
                         dan tinggalkan komentar yang baik.
@@ -217,7 +221,9 @@ function toggleTheme(): void {
                     </h2>
                     <ul class="mt-4 space-y-3 text-sm">
                         <li class="flex gap-3">
-                            <MapPin class="mt-0.5 size-4 shrink-0 text-emerald-400" />
+                            <MapPin
+                                class="mt-0.5 size-4 shrink-0 text-emerald-400"
+                            />
                             <span>{{ SCHOOL.address }}</span>
                         </li>
                         <li class="flex items-center gap-3">

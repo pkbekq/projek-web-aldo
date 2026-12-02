@@ -57,7 +57,9 @@ function deleteComment(comment: AdminComment): void {
     <Head title="Moderasi Komentar" />
 
     <div class="flex flex-1 flex-col gap-6 p-4 sm:p-6">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div
+            class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+        >
             <div>
                 <h1 class="text-2xl font-bold tracking-tight">
                     Moderasi Komentar
@@ -85,11 +87,13 @@ function deleteComment(comment: AdminComment): void {
             v-if="filteredComments.length === 0"
             class="rounded-2xl border border-dashed bg-card p-12 text-center"
         >
-            <MessageSquare
-                class="mx-auto size-9 text-muted-foreground"
-            />
+            <MessageSquare class="mx-auto size-9 text-muted-foreground" />
             <p class="mt-3 font-semibold">
-                {{ comments.length === 0 ? 'Belum ada komentar' : 'Tidak ada hasil' }}
+                {{
+                    comments.length === 0
+                        ? 'Belum ada komentar'
+                        : 'Tidak ada hasil'
+                }}
             </p>
             <p class="mt-1 text-sm text-muted-foreground">
                 {{
@@ -100,7 +104,10 @@ function deleteComment(comment: AdminComment): void {
             </p>
         </div>
 
-        <div v-else class="overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <div
+            v-else
+            class="overflow-hidden rounded-2xl border bg-card shadow-sm"
+        >
             <ul class="divide-y">
                 <li
                     v-for="comment in filteredComments"

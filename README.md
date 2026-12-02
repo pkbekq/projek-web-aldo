@@ -14,6 +14,7 @@ hosting cPanel).
 ## 1. Fitur
 
 ### Pengunjung (tanpa login)
+
 - Grid galeri masonry responsif (1–4 kolom mengikuti lebar layar).
 - Klik foto → lightbox berisi judul, deskripsi, tanggal, kategori, like, dan komentar.
 - Filter per kategori/album dan pencarian judul (langsung tanpa reload).
@@ -24,6 +25,7 @@ hosting cPanel).
 - Lazy loading gambar, skeleton loading, animasi halus, dan mode gelap.
 
 ### Admin (login)
+
 - Login aman berbasis Laravel Fortify; password di-hash (bcrypt).
 - Dashboard statistik: total foto, kategori, like, komentar, foto terpopuler,
   dan komentar terbaru.
@@ -77,6 +79,7 @@ routes/web.php                             # semua route publik & admin
 ## 3. Instalasi di Komputer Lokal
 
 ### Yang dibutuhkan
+
 - PHP **8.3+** dengan ekstensi `gd`, `fileinfo`, `pdo_sqlite`/`pdo_mysql`
 - Composer 2
 - Node.js 20+ dan npm
@@ -114,8 +117,8 @@ Buka **http://localhost:8000**.
 
 ### Akun admin hasil seed
 
-| Email | Password |
-| --- | --- |
+| Email                | Password   |
+| -------------------- | ---------- |
 | `admin@sekolah.test` | `password` |
 
 **Segera ganti password** setelah login pertama (menu profil di kanan bawah
@@ -132,53 +135,58 @@ perintah `php artisan tinker`.
 Semua tabel dibuat oleh file migrasi di `database/migrations/`.
 
 ### `users`
-| Kolom | Tipe | Keterangan |
-| --- | --- | --- |
-| id | bigint PK | |
-| name | string | |
-| email | string unik | |
-| email_verified_at | timestamp | |
-| password | string | hash bcrypt |
-| is_admin | boolean | `true` = boleh masuk panel admin |
-| timestamps | | |
+
+| Kolom             | Tipe        | Keterangan                       |
+| ----------------- | ----------- | -------------------------------- |
+| id                | bigint PK   |                                  |
+| name              | string      |                                  |
+| email             | string unik |                                  |
+| email_verified_at | timestamp   |                                  |
+| password          | string      | hash bcrypt                      |
+| is_admin          | boolean     | `true` = boleh masuk panel admin |
+| timestamps        |             |                                  |
 
 ### `categories`
-| Kolom | Tipe | Keterangan |
-| --- | --- | --- |
-| id | bigint PK | |
-| name | string | contoh: Upacara |
-| slug | string unik | dibuat otomatis |
-| timestamps | | |
+
+| Kolom      | Tipe        | Keterangan      |
+| ---------- | ----------- | --------------- |
+| id         | bigint PK   |                 |
+| name       | string      | contoh: Upacara |
+| slug       | string unik | dibuat otomatis |
+| timestamps |             |                 |
 
 ### `photos`
-| Kolom | Tipe | Keterangan |
-| --- | --- | --- |
-| id | bigint PK | |
-| title | string | |
-| description | text nullable | |
-| image_path | string | path WebP di disk `public` |
-| category_id | FK nullable | `nullOnDelete` |
-| event_date | date nullable | |
-| timestamps | | |
+
+| Kolom       | Tipe          | Keterangan                 |
+| ----------- | ------------- | -------------------------- |
+| id          | bigint PK     |                            |
+| title       | string        |                            |
+| description | text nullable |                            |
+| image_path  | string        | path WebP di disk `public` |
+| category_id | FK nullable   | `nullOnDelete`             |
+| event_date  | date nullable |                            |
+| timestamps  |               |                            |
 
 ### `likes`
-| Kolom | Tipe | Keterangan |
-| --- | --- | --- |
-| id | bigint PK | |
-| photo_id | FK | cascade delete |
+
+| Kolom      | Tipe       | Keterangan            |
+| ---------- | ---------- | --------------------- |
+| id         | bigint PK  |                       |
+| photo_id   | FK         | cascade delete        |
 | visitor_id | string(64) | UUID acak per browser |
-| timestamps | | |
+| timestamps |            |                       |
 
 **Unik:** (`photo_id`, `visitor_id`) — satu browser hanya bisa like sekali.
 
 ### `comments`
-| Kolom | Tipe | Keterangan |
-| --- | --- | --- |
-| id | bigint PK | |
-| photo_id | FK | cascade delete |
-| name | string(50) | |
-| content | text | teks polos (tag HTML dibuang) |
-| timestamps | | |
+
+| Kolom      | Tipe       | Keterangan                    |
+| ---------- | ---------- | ----------------------------- |
+| id         | bigint PK  |                               |
+| photo_id   | FK         | cascade delete                |
+| name       | string(50) |                               |
+| content    | text       | teks polos (tag HTML dibuang) |
+| timestamps |            |                               |
 
 ### Memakai MySQL
 
@@ -206,16 +214,16 @@ Migrasi kompatibel untuk SQLite maupun MySQL, jadi skema tidak perlu diubah.
 
 ## 5. Environment Variables Penting
 
-| Variabel | Contoh | Keterangan |
-| --- | --- | --- |
-| `APP_NAME` | `"Galeri Sekolah"` | tampil di judul browser |
-| `APP_ENV` | `local` / `production` | |
-| `APP_DEBUG` | `true` lokal, **`false` produksi** | |
-| `APP_URL` | `https://galeri.sekolah.sch.id` | **wajib benar** agar URL gambar valid |
-| `DB_CONNECTION` | `sqlite` / `mysql` | |
-| `FILESYSTEM_DISK` | `local` | gambar galeri selalu memakai disk `public` |
-| `SESSION_DRIVER` | `database` / `file` | |
-| `CACHE_STORE` | `database` / `file` | dipakai rate limiter |
+| Variabel          | Contoh                             | Keterangan                                 |
+| ----------------- | ---------------------------------- | ------------------------------------------ |
+| `APP_NAME`        | `"Galeri Sekolah"`                 | tampil di judul browser                    |
+| `APP_ENV`         | `local` / `production`             |                                            |
+| `APP_DEBUG`       | `true` lokal, **`false` produksi** |                                            |
+| `APP_URL`         | `https://galeri.sekolah.sch.id`    | **wajib benar** agar URL gambar valid      |
+| `DB_CONNECTION`   | `sqlite` / `mysql`                 |                                            |
+| `FILESYSTEM_DISK` | `local`                            | gambar galeri selalu memakai disk `public` |
+| `SESSION_DRIVER`  | `database` / `file`                |                                            |
+| `CACHE_STORE`     | `database` / `file`                | dipakai rate limiter                       |
 
 Catatan: `APP_URL` dipakai untuk membentuk URL gambar. Jika salah, gambar
 bisa 404 walau file ada.
@@ -226,38 +234,38 @@ bisa 404 walau file ada.
 
 ### Opsi A — Hosting cPanel / shared hosting (direkomendasikan)
 
-1. **Siapkan PHP 8.3+** di cPanel (menu *Select PHP Version*) dan aktifkan
+1. **Siapkan PHP 8.3+** di cPanel (menu _Select PHP Version_) dan aktifkan
    ekstensi `gd`, `fileinfo`, `pdo_mysql`, `mbstring`, `openssl`.
 2. **Upload proyek** ke folder di luar `public_html`, misalnya
    `/home/user/galeri-sekolah`. Lalu arahkan domain/subdomain ke folder
-   `galeri-sekolah/public` (menu *Domains* → document root).
+   `galeri-sekolah/public` (menu _Domains_ → document root).
    Jika tidak bisa mengubah document root, isi `public_html` dengan isi folder
    `public`, lalu sesuaikan `index.php` agar menunjuk ke `../galeri-sekolah`.
 3. **Install dependency** (lewat Terminal cPanel):
-   ```bash
-   composer install --no-dev --optimize-autoloader
-   npm ci && npm run build
-   ```
-   Jika Node tidak tersedia, jalankan `npm run build` di komputer lalu upload
-   folder `public/build`.
+    ```bash
+    composer install --no-dev --optimize-autoloader
+    npm ci && npm run build
+    ```
+    Jika Node tidak tersedia, jalankan `npm run build` di komputer lalu upload
+    folder `public/build`.
 4. **Buat database MySQL** di cPanel dan isi `.env` produksi:
-   ```dotenv
-   APP_ENV=production
-   APP_DEBUG=false
-   APP_URL=https://domain-sekolah.sch.id
-   DB_CONNECTION=mysql
-   DB_DATABASE=...
-   DB_USERNAME=...
-   DB_PASSWORD=...
-   ```
+    ```dotenv
+    APP_ENV=production
+    APP_DEBUG=false
+    APP_URL=https://domain-sekolah.sch.id
+    DB_CONNECTION=mysql
+    DB_DATABASE=...
+    DB_USERNAME=...
+    DB_PASSWORD=...
+    ```
 5. **Migrasi, seed, dan link storage:**
-   ```bash
-   php artisan migrate --seed --force
-   php artisan storage:link
-   php artisan config:cache
-   php artisan route:cache
-   php artisan view:cache
-   ```
+    ```bash
+    php artisan migrate --seed --force
+    php artisan storage:link
+    php artisan config:cache
+    php artisan route:cache
+    php artisan view:cache
+    ```
 6. **Permission:** pastikan folder `storage/` dan `bootstrap/cache/` dapat
    ditulis (biasanya `755` untuk folder; `775` bila perlu).
 7. Login admin, ganti password seed, lalu hapus/ubah data contoh bila tidak
@@ -295,17 +303,17 @@ object storage S3, dsb.) di luar cakupan proyek ini.
 
 ## 8. Kustomisasi Cepat
 
-| Ingin mengubah | File |
-| --- | --- |
-| Nama sekolah, alamat, telepon, email, jam, logo | `resources/js/lib/school.ts` |
-| File gambar logo sekolah | `public/images/logo-sekolah.png` |
-| Ikon tab browser (favicon) | `public/favicon.ico` dan `public/favicon.svg` |
-| Nama di panel admin / judul aplikasi | `APP_NAME` di `.env` (opsional `VITE_APP_NAME`) |
-| Warna utama (biru/hijau) | kelas Tailwind `sky-*` / `emerald-*` di `GalleryLayout.vue`, `Gallery.vue`, dan panel admin |
-| Teks hero & deskripsi | `resources/js/pages/Gallery.vue` |
-| Jumlah like/komentar rate limit | `routes/web.php` (`throttle:5,1`, `throttle:30,1`) |
-| Ukuran/kompresi gambar | `app/Support/ImageOptimizer.php` |
-| Data awal | `database/seeders/DatabaseSeeder.php` |
+| Ingin mengubah                                  | File                                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Nama sekolah, alamat, telepon, email, jam, logo | `resources/js/lib/school.ts`                                                                |
+| File gambar logo sekolah                        | `public/images/logo-sekolah.png`                                                            |
+| Ikon tab browser (favicon)                      | `public/favicon.ico` dan `public/favicon.svg`                                               |
+| Nama di panel admin / judul aplikasi            | `APP_NAME` di `.env` (opsional `VITE_APP_NAME`)                                             |
+| Warna utama (biru/hijau)                        | kelas Tailwind `sky-*` / `emerald-*` di `GalleryLayout.vue`, `Gallery.vue`, dan panel admin |
+| Teks hero & deskripsi                           | `resources/js/pages/Gallery.vue`                                                            |
+| Jumlah like/komentar rate limit                 | `routes/web.php` (`throttle:5,1`, `throttle:30,1`)                                          |
+| Ukuran/kompresi gambar                          | `app/Support/ImageOptimizer.php`                                                            |
+| Data awal                                       | `database/seeders/DatabaseSeeder.php`                                                       |
 
 Setelah mengubah frontend, jalankan `npm run build` (produksi) atau biarkan
 `npm run dev` berjalan saat pengembangan.
@@ -327,13 +335,13 @@ panel admin ikut berubah.
 
 1. Siapkan file logo (PNG transparan atau SVG, sebaiknya persegi, mis. 512×512).
 2. Simpan sebagai `public/images/logo-sekolah.png`.
-   - Nama lain juga boleh, mis. `public/images/logo.png`; cukup sesuaikan
-     nilainya di langkah 3.
+    - Nama lain juga boleh, mis. `public/images/logo.png`; cukup sesuaikan
+      nilainya di langkah 3.
 3. Buka `resources/js/lib/school.ts` dan isi:
 
-   ```ts
-   logo: '/images/logo-sekolah.png',
-   ```
+    ```ts
+    logo: '/images/logo-sekolah.png',
+    ```
 
 4. Simpan lalu jalankan `npm run build`.
 5. Jika `logo` dikosongkan (`logo: ''`), header dan footer kembali memakai ikon

@@ -16,11 +16,7 @@ import PhotoLightbox from '@/components/gallery/PhotoLightbox.vue';
 import { postJson } from '@/lib/api';
 import { formatNumber } from '@/lib/format';
 import { SCHOOL } from '@/lib/school';
-import {
-    getLikedPhotoIds,
-    getVisitorId,
-    setPhotoLiked,
-} from '@/lib/visitor';
+import { getLikedPhotoIds, getVisitorId, setPhotoLiked } from '@/lib/visitor';
 import type {
     GalleryCategory,
     GalleryPhoto,
@@ -64,9 +60,7 @@ const activePhoto = computed(
 );
 
 const activeIndex = computed(() =>
-    filteredPhotos.value.findIndex(
-        (photo) => photo.id === activePhotoId.value,
-    ),
+    filteredPhotos.value.findIndex((photo) => photo.id === activePhotoId.value),
 );
 
 const hasPrev = computed(() => activeIndex.value > 0);
@@ -188,11 +182,8 @@ function resetFilters(): void {
         <div
             class="pointer-events-none absolute inset-0 opacity-[0.07]"
             style="
-                background-image: linear-gradient(
-                        to right,
-                        white 1px,
-                        transparent 1px
-                    ),
+                background-image:
+                    linear-gradient(to right, white 1px, transparent 1px),
                     linear-gradient(to bottom, white 1px, transparent 1px);
                 background-size: 56px 56px;
             "
@@ -277,7 +268,10 @@ function resetFilters(): void {
     </section>
 
     <!-- Filter & galeri -->
-    <section id="galeri" class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+        id="galeri"
+        class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+    >
         <div
             class="relative z-10 -mt-14 rounded-3xl border border-border/70 bg-card p-4 shadow-xl shadow-slate-900/10 sm:p-5"
         >
@@ -289,7 +283,7 @@ function resetFilters(): void {
                     v-model="search"
                     type="search"
                     placeholder="Cari judul foto, misalnya “wisuda” atau “futsal”…"
-                    class="h-11 w-full rounded-xl border border-border bg-background pr-10 pl-10 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                    class="h-11 w-full rounded-xl border border-border bg-background pr-10 pl-10 text-sm transition outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
                 />
                 <button
                     v-if="search"
@@ -304,7 +298,7 @@ function resetFilters(): void {
 
             <div
                 id="kategori"
-                class="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                class="mt-4 flex [scrollbar-width:none] gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden"
             >
                 <button
                     type="button"
@@ -391,9 +385,7 @@ function resetFilters(): void {
     <PhotoLightbox
         :photo="activePhoto"
         :liked="activePhoto ? isLiked(activePhoto.id) : false"
-        :like-pending="
-            activePhoto ? pendingLikes.has(activePhoto.id) : false
-        "
+        :like-pending="activePhoto ? pendingLikes.has(activePhoto.id) : false"
         :has-prev="hasPrev"
         :has-next="hasNext"
         @close="closePhoto"
@@ -401,8 +393,7 @@ function resetFilters(): void {
         @next="showNext"
         @like="activePhoto && toggleLike(activePhoto)"
         @comments-updated="
-            (count) =>
-                activePhoto && updateCommentCount(activePhoto.id, count)
+            (count) => activePhoto && updateCommentCount(activePhoto.id, count)
         "
     />
 </template>

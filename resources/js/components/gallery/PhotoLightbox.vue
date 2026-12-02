@@ -47,9 +47,7 @@ const contentLength = computed(() => form.content.length);
 
 function rememberName(): void {
     try {
-        form.name =
-            localStorage.getItem('galeri:commenter-name') ??
-            form.name;
+        form.name = localStorage.getItem('galeri:commenter-name') ?? form.name;
     } catch {
         // localStorage bisa diblokir; abaikan.
     }
@@ -292,7 +290,9 @@ onBeforeUnmount(() => {
                             >
                                 <Heart
                                     class="size-4 transition"
-                                    :class="liked ? 'scale-110 fill-current' : ''"
+                                    :class="
+                                        liked ? 'scale-110 fill-current' : ''
+                                    "
                                 />
                                 {{ liked ? 'Disukai' : 'Suka' }}
                                 <span class="tabular-nums">{{
@@ -318,7 +318,9 @@ onBeforeUnmount(() => {
                             </h3>
                         </div>
 
-                        <div class="mt-3 max-h-72 space-y-3 overflow-y-auto pr-1">
+                        <div
+                            class="mt-3 max-h-72 space-y-3 overflow-y-auto pr-1"
+                        >
                             <div
                                 v-if="loadingComments"
                                 class="space-y-3"
@@ -329,8 +331,12 @@ onBeforeUnmount(() => {
                                     :key="i"
                                     class="animate-pulse space-y-1.5"
                                 >
-                                    <div class="h-3 w-24 rounded-full bg-muted" />
-                                    <div class="h-3 w-full rounded-full bg-muted" />
+                                    <div
+                                        class="h-3 w-24 rounded-full bg-muted"
+                                    />
+                                    <div
+                                        class="h-3 w-full rounded-full bg-muted"
+                                    />
                                 </div>
                             </div>
 
@@ -345,8 +351,8 @@ onBeforeUnmount(() => {
                                 v-else-if="comments.length === 0"
                                 class="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground"
                             >
-                                Belum ada komentar. Jadilah yang pertama
-                                memberi kesan!
+                                Belum ada komentar. Jadilah yang pertama memberi
+                                kesan!
                             </p>
 
                             <div
@@ -357,11 +363,7 @@ onBeforeUnmount(() => {
                                 <span
                                     class="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-100 to-emerald-100 text-xs font-bold text-sky-700 dark:from-sky-950 dark:to-emerald-950 dark:text-sky-300"
                                 >
-                                    {{
-                                        comment.name
-                                            .charAt(0)
-                                            .toUpperCase()
-                                    }}
+                                    {{ comment.name.charAt(0).toUpperCase() }}
                                 </span>
                                 <div class="min-w-0 flex-1">
                                     <div
@@ -412,9 +414,10 @@ onBeforeUnmount(() => {
                                 placeholder="Tulis komentar yang sopan..."
                                 class="mt-2 w-full resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
                             />
-                            <div class="mt-2 flex items-center justify-between gap-2">
-                                <span
-                                    class="text-[11px] text-muted-foreground"
+                            <div
+                                class="mt-2 flex items-center justify-between gap-2"
+                            >
+                                <span class="text-[11px] text-muted-foreground"
                                     >{{ contentLength }}/1000</span
                                 >
                                 <button

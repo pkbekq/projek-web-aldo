@@ -9,9 +9,7 @@ export class ApiError extends Error {
 }
 
 function readCookie(name: string): string {
-    const match = document.cookie.match(
-        new RegExp(`(?:^|; )${name}=([^;]*)`),
-    );
+    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
 
     return match ? decodeURIComponent(match[1]) : '';
 }

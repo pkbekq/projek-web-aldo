@@ -39,7 +39,9 @@ const loaded = ref(false);
                 loading="lazy"
                 decoding="async"
                 class="w-full transition duration-700 group-hover:scale-[1.03]"
-                :class="loaded ? 'opacity-100' : 'absolute inset-0 h-full opacity-0'"
+                :class="
+                    loaded ? 'opacity-100' : 'absolute inset-0 h-full opacity-0'
+                "
                 @load="loaded = true"
                 @error="loaded = true"
             />
@@ -68,7 +70,9 @@ const loaded = ref(false);
             <p class="min-w-0 truncate text-sm font-medium text-foreground/90">
                 {{ photo.title }}
             </p>
-            <div class="flex shrink-0 items-center gap-3 text-xs text-muted-foreground">
+            <div
+                class="flex shrink-0 items-center gap-3 text-xs text-muted-foreground"
+            >
                 <button
                     type="button"
                     class="inline-flex items-center gap-1 transition hover:text-rose-500"
@@ -76,7 +80,10 @@ const loaded = ref(false);
                     :aria-label="liked ? 'Batal suka' : 'Suka foto ini'"
                     @click.stop="emit('like')"
                 >
-                    <Heart class="size-3.5" :class="liked ? 'fill-current' : ''" />
+                    <Heart
+                        class="size-3.5"
+                        :class="liked ? 'fill-current' : ''"
+                    />
                     {{ formatNumber(photo.likes_count) }}
                 </button>
                 <span class="inline-flex items-center gap-1">
