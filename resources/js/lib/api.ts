@@ -22,7 +22,7 @@ async function request<T>(url: string, init: RequestInit): Promise<T> {
             Accept: 'application/json',
             'X-Requested-With': 'XMLHttpRequest',
             'X-XSRF-TOKEN': readCookie('XSRF-TOKEN'),
-            ...init.headers,
+            ...Object.fromEntries(new Headers(init.headers)),
         },
     });
 
